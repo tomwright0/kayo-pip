@@ -1,6 +1,6 @@
-# Kayo Sports Picture-in-Picture
-
 ![Illustration of a game playing in a floating window, with the Picture-in-Picture button next to fullscreen](assets/screenshot.png)
+
+# Kayo Sports Picture-in-Picture
 
 Brings back Picture-in-Picture on [Kayo Sports](https://kayosports.com.au), so you can keep the game in a floating window while you do other stuff.
 
