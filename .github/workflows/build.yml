@@ -1,0 +1,64 @@
+name: Build
+
+# Builds the extension zip on every push and pull request.
+# To release: bump the version in manifest.json and kayo-pip.user.js, then push to main.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to create releases; pull requests from forks only get read access
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check script and versions
+        id: check
+        run: |
+          node --check kayo-pip.user.js
+          manifest=$(jq -er .version manifest.json)
+          script=$(sed -n 's|^// @version[[:space:]]*\([^[:space:]]*\).*|\1|p' kayo-pip.user.js)
+          if [ "$manifest" != "$script" ]; then
+            echo "::error::Versions differ: manifest.json is $manifest, kayo-pip.user.js is $script"
+            exit 1
+          fi
+          if ! [[ "$manifest" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then
+            echo "::error::Not a valid extension version: $manifest"
+            exit 1
+          fi
+          echo "version=$manifest" >> "$GITHUB_OUTPUT"
+
+      - name: Build zip
+        run: zip -X -r kayo-pip-extension.zip manifest.json kayo-pip.user.js icons LICENSE
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kayo-pip-extension
+          path: kayo-pip-extension.zip
+          if-no-files-found: error
+
+      - name: Release if the version is new
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v${{ steps.check.outputs.version }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already released, nothing to do"
+          else
+            gh release create "$TAG" kayo-pip-extension.zip --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi
