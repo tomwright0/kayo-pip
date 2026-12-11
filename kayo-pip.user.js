@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kayo Sports - Enable Picture-in-Picture
 // @namespace    https://github.com/tomwright0/kayo-pip
-// @version      1.0.1
+// @version      1.0.2
 // @description  Removes Kayo's Picture-in-Picture block and adds a PiP button (shortcut: P) to the player.
 // @match        https://kayosports.com.au/*
 // @match        https://*.kayosports.com.au/*

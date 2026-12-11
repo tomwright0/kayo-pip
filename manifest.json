@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Picture-in-Picture for Kayo Sports (unofficial)",
   "short_name": "Kayo PiP",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Brings back Picture-in-Picture on Kayo Sports. Adds a button to the player, or press P.",
   "homepage_url": "https://github.com/tomwright0/kayo-pip",
   "icons": {
