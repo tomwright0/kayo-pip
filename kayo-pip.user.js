@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kayo Sports - Enable Picture-in-Picture
 // @namespace    https://github.com/tomwright0/kayo-pip
-// @version      1.0.0
+// @version      1.0.1
 // @description  Removes Kayo's Picture-in-Picture block and adds a PiP button (shortcut: P) to the player.
 // @match        https://kayosports.com.au/*
 // @match        https://*.kayosports.com.au/*
@@ -87,9 +87,11 @@
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() !== 'p' || e.repeat || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (e.key.toLowerCase() !== 'p' || e.repeat || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
-    if (document.querySelector('video')) togglePip();
+    if (!document.querySelector('video')) return;
+    e.preventDefault(); // if the extension and userscript are both installed, only one responds
+    togglePip();
   }, true);
 
   scan();

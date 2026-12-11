@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Picture-in-Picture for Kayo Sports (unofficial)",
+  "short_name": "Kayo PiP",
+  "version": "1.0.1",
+  "description": "Brings back Picture-in-Picture on Kayo Sports. Adds a button to the player, or press P.",
+  "homepage_url": "https://github.com/tomwright0/kayo-pip",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.kayosports.com.au/*"
+      ],
+      "js": [
+        "kayo-pip.user.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
