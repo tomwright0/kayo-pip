@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kayo Sports - Enable Picture-in-Picture
 // @namespace    https://github.com/tomwright0/kayo-pip
-// @version      1.0.2
+// @version      1.0.4
 // @description  Removes Kayo's Picture-in-Picture block and adds a PiP button (shortcut: P) to the player.
 // @match        https://kayosports.com.au/*
 // @match        https://*.kayosports.com.au/*
@@ -35,7 +35,7 @@
     try {
       const video = mainVideo(root) || mainVideo(document);
       const current = document.pictureInPictureElement;
-      if (current && (current === video || root === document)) {
+      if (current && (root === document || !video || root.contains(current))) {
         await document.exitPictureInPicture();
       } else if (video) {
         unblock(video);
@@ -70,11 +70,19 @@
     }
   }
 
+  // Leaving a game makes Kayo throw its <video> away, which would leave a PiP
+  // window frozen on the last frame. Close it instead.
+  function closeOrphan() {
+    const current = document.pictureInPictureElement;
+    if (current && !current.isConnected) document.exitPictureInPicture().catch(() => {});
+  }
+
   let timer = 0;
   function scan() {
     timer = 0;
     document.querySelectorAll('video').forEach(unblock);
     addButtons();
+    closeOrphan();
   }
 
   new MutationObserver(() => {
