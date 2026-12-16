@@ -4,12 +4,15 @@
 
 Brings back Picture-in-Picture on [Kayo Sports](https://kayosports.com.au), so you can keep the game in a floating window while you do other stuff.
 
-There are two ways to install it. You only need one:
+## Install
 
-- **[Userscript](#option-1-userscript):** updates itself, needs Violentmonkey
-- **[Browser extension](#option-2-browser-extension):** nothing else needed, but you update it by hand
+**[Get it from the Chrome Web Store](https://chromewebstore.google.com/detail/picture-in-picture-for-ka/bmahddedjgfecapiadjaamhieflmnclm)**
 
-## Option 1: userscript
+Works in Brave, Chrome and Edge, and updates itself. Reload any Kayo tabs you already have open and you're done.
+
+## Or use the userscript
+
+Prefer a userscript manager? Use this instead. You only need one or the other.
 
 ### 1. Get Violentmonkey
 
@@ -32,18 +35,6 @@ Can't see that setting? Turn on **Developer mode** on the extensions page instea
 
 Reload any Kayo tabs you already have open and you're done. Violentmonkey checks this repo for new versions and updates the script for you.
 
-## Option 2: browser extension
-
-For Brave, Chrome or Edge.
-
-1. **[Download the extension](https://github.com/tomwright0/kayo-pip/releases/latest/download/kayo-pip-extension.zip)** and extract the zip somewhere you'll keep it. If you delete the folder, the extension stops working.
-2. Go to your extensions page: `brave://extensions`, `chrome://extensions` or `edge://extensions`
-3. Turn on **Developer mode**
-4. Click **Load unpacked** and pick the extracted folder (the one with `manifest.json` in it)
-5. Reload any Kayo tabs you already have open
-
-To update, download the new zip, replace the files in that folder, and press the reload button on the extension.
-
 ## Use it
 
 Start playing something, then either:
@@ -55,8 +46,8 @@ Do the same again to bring the video back.
 
 ## Not working?
 
-- **No button?** If you're using the userscript, check that Allow User Scripts is on, then reload Kayo.
-- **Just see a page of code when you click install?** Violentmonkey isn't installed or is turned off.
+- **No button?** Reload Kayo. If you're using the userscript, check that Allow User Scripts is on too.
+- **Just see a page of code when you install the userscript?** Violentmonkey isn't installed or is turned off.
 - **Still broken?** Kayo may have changed their player. [Open an issue](https://github.com/tomwright0/kayo-pip/issues).
 
 ## License
